@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>青年提案中心</title>
+
+<style>
+
+body{
+font-family:"Microsoft YaHei";
+background:#f5f7fa;
+}
+
+.container{
+width:900px;
+margin:auto;
+margin-top:50px;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+color:#0A4D8C;
+}
+
+input,textarea,select{
+
+width:100%;
+padding:12px;
+margin-top:10px;
+margin-bottom:20px;
+font-size:16px;
+
+}
+
+button{
+
+background:#0A4D8C;
+color:white;
+padding:12px 25px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+button:hover{
+
+background:#1565c0;
+
+}
+
+.result{
+
+margin-top:30px;
+padding:20px;
+background:#eef5ff;
+border-radius:10px;
+display:none;
+
+}
+
+.status{
+
+margin-top:15px;
+font-weight:bold;
+color:green;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📝 青年提案中心</h1>
+
+<p>
+欢迎提交您的公共政策建议
+</p>
+
+<label>提案类别</label>
+
+<select id="type">
+
+<option>就业</option>
+
+<option>住房</option>
+
+<option>教育</option>
+
+<option>创业</option>
+
+<option>社会保障</option>
+
+</select>
+
+<label>提案标题</label>
+
+<input id="title"
+placeholder="请输入提案标题">
+
+<label>提案内容</label>
+
+<textarea id="content"
+rows="8"
+placeholder="请输入详细内容"></textarea>
+
+<button onclick="submitProposal()">
+提交提案
+</button>
+
+<div id="result" class="result">
+
+<h3>提交成功！</h3>
+
+<p id="number"></p>
+
+<p id="time"></p>
+
+<p class="status">
+当前状态：已进入审核阶段
+</p>
+
+</div>
+
+<br>
+
+<a href="qingyi.html">
+返回首页
+</a>
+
+</div>
+
+<script>
+
+function submitProposal(){
+
+let proposalNumber =
+"QY" +
+Math.floor(Math.random()*1000000);
+
+let now =
+new Date();
+
+document.getElementById("number").innerHTML =
+"提案编号：" + proposalNumber;
+
+document.getElementById("time").innerHTML =
+"提交时间：" +
+now.toLocaleString();
+
+document.getElementById("result").style.display =
+"block";
+
+}
+
+</script>
+
+</body>
+
+</html>

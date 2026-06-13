@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>AI政策助手</title>
+
+<style>
+
+body{
+font-family:"Microsoft YaHei";
+background:#f5f7fa;
+}
+
+.box{
+width:900px;
+margin:auto;
+margin-top:50px;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h1{
+color:#0A4D8C;
+}
+
+textarea{
+width:100%;
+height:120px;
+padding:10px;
+font-size:16px;
+margin-top:10px;
+}
+
+button{
+margin-top:20px;
+padding:12px 30px;
+background:#0A4D8C;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#1565c0;
+}
+
+.result{
+margin-top:30px;
+padding:20px;
+background:#eef5ff;
+border-radius:10px;
+line-height:1.8;
+display:none;
+}
+
+.back{
+display:inline-block;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>🤖 AI政策助手</h1>
+
+<p>
+请输入您关注的青年发展问题：
+</p>
+
+<textarea id="question"
+placeholder="例如：大学生就业压力大"></textarea>
+
+<button onclick="generateAdvice()">
+生成建议
+</button>
+
+<div id="result" class="result">
+
+<h3>AI分析结果</h3>
+
+<p id="answer"></p>
+
+</div>
+
+<a class="back" href="qingyi.html">
+返回首页
+</a>
+
+</div>
+
+<script>
+
+function generateAdvice(){
+
+let question =
+document.getElementById("question").value;
+
+let answer = "";
+
+if(question.includes("就业")){
+
+answer =
+"针对青年就业问题，建议扩大就业见习岗位规模，加强校企合作，建立职业技能培训体系，同时完善创业扶持政策，提高青年就业质量。";
+
+}
+
+else if(question.includes("住房")){
+
+answer =
+"针对青年住房困难问题，建议增加保障性租赁住房供给，建设青年人才公寓，并给予住房补贴支持，降低青年生活成本。";
+
+}
+
+else if(question.includes("教育")){
+
+answer =
+"建议优化教育资源配置，推进优质教育均衡发展，完善职业教育体系，为青年成长创造更加公平的发展环境。";
+
+}
+
+else if(question.includes("创业")){
+
+answer =
+"建议设立青年创业基金，降低创业贷款门槛，建立创业导师制度，提高青年创新创业成功率。";
+
+}
+
+else{
+
+answer =
+"AI分析认为，该问题具有较高社会关注度。建议进一步开展青年群体调查，收集公众意见，并通过政策优化提升治理效能。";
+
+}
+
+document.getElementById("answer").innerHTML =
+answer;
+
+document.getElementById("result").style.display =
+"block";
+
+}
+
+</script>
+
+</body>
+
+</html>

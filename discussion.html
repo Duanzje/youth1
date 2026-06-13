@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>在线协商 | 青年公共决策平台</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f5f7fb;
+}
+
+.header{
+    background: linear-gradient(135deg,#1e88e5,#1565c0);
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    display:flex;
+    height: calc(100vh - 80px);
+}
+
+/* 左侧议题 */
+.sidebar{
+    width:260px;
+    background:white;
+    border-right:1px solid #eee;
+    padding:15px;
+}
+
+.topic{
+    padding:12px;
+    margin-bottom:10px;
+    background:#f2f6ff;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.topic:hover{
+    background:#dbe9ff;
+}
+
+.topic.active{
+    background:#1e88e5;
+    color:white;
+}
+
+/* 主内容区 */
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    padding:15px;
+}
+
+.discussion-box{
+    flex:1;
+    overflow-y:auto;
+    padding-right:10px;
+}
+
+.post{
+    background:white;
+    padding:12px;
+    margin-bottom:12px;
+    border-radius:10px;
+    box-shadow:0 2px 6px rgba(0,0,0,0.05);
+}
+
+.post .meta{
+    font-size:12px;
+    color:#888;
+    margin-bottom:6px;
+}
+
+.post .actions{
+    margin-top:8px;
+    font-size:12px;
+    color:#1e88e5;
+    cursor:pointer;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+textarea{
+    flex:1;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    resize:none;
+}
+
+button{
+    padding:10px 16px;
+    border:none;
+    background:#1e88e5;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#1565c0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h2>在线协商平台</h2>
+    <p>青年参与公共决策 · 实时讨论与提案反馈</p>
+</div>
+
+<div class="container">
+
+    <!-- 左侧议题 -->
+    <div class="sidebar">
+        <div class="topic active" onclick="switchTopic(0)">① 教育公平与资源分配</div>
+        <div class="topic" onclick="switchTopic(1)">② 就业与青年发展政策</div>
+        <div class="topic" onclick="switchTopic(2)">③ 城市公共空间优化</div>
+    </div>
+
+    <!-- 主讨论区 -->
+    <div class="main">
+
+        <div class="discussion-box" id="discussion">
+
+            <!-- 默认内容 -->
+            <div class="post">
+                <div class="meta">用户A · 刚刚</div>
+                当前教育资源仍存在地区差异，希望增加基层学校数字化支持。
+                <div class="actions" onclick="like(this)">👍 点赞 <span>12</span></div>
+            </div>
+
+            <div class="post">
+                <div class="meta">用户B · 5分钟前</div>
+                建议扩大青年实习补贴范围，特别是非一线城市。
+                <div class="actions" onclick="like(this)">👍 点赞 <span>8</span></div>
+            </div>
+
+        </div>
+
+        <!-- 输入框 -->
+        <div class="input-box">
+            <textarea id="input" placeholder="请输入你的协商意见..."></textarea>
+            <button onclick="addPost()">发表意见</button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+
+let topics = [
+    [
+        {user:"用户A", text:"当前教育资源仍存在地区差异，希望增加基层学校数字化支持。", likes:12},
+        {user:"用户B", text:"建议优化教师流动机制，让优质教师资源向基层倾斜。", likes:8}
+    ],
+    [
+        {user:"用户C", text:"希望提高实习岗位质量，而不是数量导向。", likes:15},
+        {user:"用户D", text:"建议设立青年创业启动基金。", likes:10}
+    ],
+    [
+        {user:"用户E", text:"城市公共空间应该更多考虑青年活动需求。", likes:6},
+        {user:"用户F", text:"建议增加夜间公共交通与安全设施。", likes:9}
+    ]
+];
+
+let currentTopic = 0;
+
+function render(){
+    let box = document.getElementById("discussion");
+    box.innerHTML = "";
+
+    topics[currentTopic].forEach((p, index)=>{
+        let div = document.createElement("div");
+        div.className = "post";
+        div.innerHTML = `
+            <div class="meta">${p.user} · 刚刚</div>
+            ${p.text}
+            <div class="actions" onclick="likePost(${index}, this)">
+                👍 点赞 <span>${p.likes}</span>
+            </div>
+        `;
+        box.appendChild(div);
+    });
+}
+
+function switchTopic(i){
+    currentTopic = i;
+
+    document.querySelectorAll(".topic").forEach((t, idx)=>{
+        t.classList.toggle("active", idx===i);
+    });
+
+    render();
+}
+
+function addPost(){
+    let input = document.getElementById("input");
+    let text = input.value.trim();
+
+    if(!text) return;
+
+    topics[currentTopic].unshift({
+        user:"你",
+        text:text,
+        likes:0
+    });
+
+    input.value = "";
+    render();
+}
+
+function likePost(index, el){
+    topics[currentTopic][index].likes++;
+    render();
+}
+
+render();
+</script>
+
+</body>
+</html>
